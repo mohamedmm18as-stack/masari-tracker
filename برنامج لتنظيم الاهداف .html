@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساري المرن | نظام متابعة الأهداف الربع سنوية (90 يوماً)</title>
+    <style>
+        /* ================= متغيرات الألوان والتصميم العصري ================= */
+        :root {
+            --bg-main: #f4f7f9;
+            --bg-card: #ffffff;
+            --bg-soft: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+
+            --emerald: #059669;
+            --emerald-light: #ecfdf5;
+            --emerald-border: #a7f3d0;
+
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --teal-light: #f0fdfa;
+
+            --blue: #2563eb;
+            --blue-light: #eff6ff;
+            --blue-border: #bfdbfe;
+
+            --indigo: #4f46e5;
+            --indigo-light: #eef2ff;
+            --indigo-border: #c7d2fe;
+
+            --amber: #d97706;
+            --amber-light: #fffbeb;
+            --amber-border: #fde68a;
+
+            --rose: #e11d48;
+            --rose-light: #fff1f2;
+            --rose-border: #fecdd3;
+
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: all 0.18s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ================= الشريط العلوي والتنقل بين الصفحات ================= */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--teal), var(--emerald));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .brand p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .week-select-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--teal-light);
+            border: 1px solid #99f6e4;
+            padding: 5px 10px;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--teal-dark);
+        }
+
+        .week-select-box select {
+            background: #ffffff;
+            border: 1px solid #99f6e4;
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-weight: 800;
+            color: var(--teal-dark);
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+        }
+        .btn-primary:hover { background: var(--teal-dark); }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #ffffff;
+        }
+        .btn-emerald:hover { background: #047857; }
+
+        .btn-blue {
+            background: var(--blue);
+            color: #ffffff;
+        }
+        .btn-blue:hover { background: #1d4ed8; }
+
+        .btn-indigo {
+            background: var(--indigo);
+            color: #ffffff;
+        }
+        .btn-indigo:hover { background: #4338ca; }
+
+        .btn-amber {
+            background: var(--amber);
+            color: #ffffff;
+        }
+        .btn-amber:hover { background: #b45309; }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border-color: #e2e8f0;
+        }
+        .btn-secondary:hover { background: #e2e8f0; }
+
+        .btn-danger-soft {
+            background: var(--rose-light);
+            color: var(--rose);
+        }
+        .btn-danger-soft:hover { background: #ffe4e6; }
+
+        /* شريط التنقل بين الصفحة الرئيسية والصفحات الداخلية */
+        .nav-tabs-bar {
+            background: #f8fafc;
+            border-top: 1px solid var(--border-color);
+            padding: 8px 0;
+        }
+
+        .nav-tabs-scroll {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .nav-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .nav-tab-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .nav-tab-btn.active {
+            background: var(--text-main);
+            color: #ffffff;
+            border-color: var(--text-main);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+        }
+
+        /* ================= الحاوية الرئيسية وإدارة الصفحات ================= */
+        main {
+            flex: 1;
+            padding: 22px 0 48px;
+        }
+
+        .view-page {
+            display: none;
+            flex-direction: column;
+            gap: 22px;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .view-page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* رأس الصفحة الداخلية مع زر العودة للرئيسية */
+        .subpage-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 18px 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .subpage-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .subpage-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .subpage-title-group h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .subpage-title-group p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        /* ================= شريط التقدم العام والبطاقات ================= */
+        .hero-overview {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            border-radius: var(--radius-xl);
+            padding: 22px 24px;
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-track.dark-track {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* ================= بطاقات الصفحة الرئيسية (Dashboard Cards) ================= */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 18px;
+        }
+
+        .dash-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .dash-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+
+        .dash-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .dash-card-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            flex-shrink: 0;
+        }
+
+        .dash-card-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .dash-card-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .dash-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: var(--bg-soft);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .dash-metric-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .dash-metric-lbl {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .dash-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ================= البطاقات العامة وصناديق المحتوى ================= */
+        .card-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .kpi-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-box .kpi-lbl {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .kpi-box .kpi-num {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin: 4px 0;
+        }
+
+        .kpi-box .kpi-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ================= 1. صفحة الصلاة ================= */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(64px, 1fr));
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+        .day-tab {
+            padding: 9px 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .day-tab.active {
+            background: var(--emerald);
+            color: #ffffff;
+            border-color: var(--emerald);
+        }
+
+        .prayers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+            gap: 12px;
+        }
+
+        .prayer-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .prayer-card.lvl-congregation { border-color: #6ee7b7; background: #f0fdf4; }
+        .prayer-card.lvl-ontime { border-color: #93c5fd; background: #eff6ff; }
+        .prayer-card.lvl-late { border-color: #fcd34d; background: #fffbeb; }
+
+        .prayer-opts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .p-opt-btn {
+            padding: 8px 6px;
+            border-radius: var(--radius-sm);
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .p-opt-btn.selected-congregation { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+        .p-opt-btn.selected-ontime { background: var(--blue); color: #fff; border-color: var(--blue); }
+        .p-opt-btn.selected-late { background: var(--amber); color: #fff; border-color: var(--amber); }
+        .p-opt-btn.selected-missed { background: #475569; color: #fff; border-color: #475569; }
+
+        /* ================= 2. صفحة القرآن الكريم ================= */
+        .quran-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .quick-pages-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .page-add-btn {
+            flex: 1;
+            min-width: 85px;
+            padding: 12px 10px;
+            border-radius: var(--radius-md);
+            background: var(--teal-light);
+            border: 1px solid #99f6e4;
+            color: var(--teal-dark);
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+
+        .page-add-btn:hover {
+            background: var(--teal);
+            color: #ffffff;
+        }
+
+        /* ================= 3. صفحة الأهداف المهنية (التطبيق العملي) ================= */
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 18px;
+        }
+
+        .software-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .software-card-head {
+            background: var(--blue-light);
+            border-bottom: 1px solid var(--blue-border);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .software-card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .lab-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-soft);
+        }
+
+        .lab-item.done {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .lab-check-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .lab-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 2px solid #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            background: #ffffff;
+            color: transparent;
+            flex-shrink: 0;
+        }
+
+        .lab-item.done .lab-checkbox {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #ffffff;
+        }
+
+        .lab-item.done .lab-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* ================= 4. صفحة دراسة شهادة FMAA ================= */
+        .fmaa-sections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .fmaa-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .fmaa-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .fmaa-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            background: var(--bg-soft);
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+        /* ================= الأقسام الفرعية داخل شهادة FMAA ================= */
+        .fmaa-subsections-box {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fmaa-sub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .fmaa-sub-card {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fmaa-sub-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .score-pass { background: var(--emerald-light); color: var(--emerald); border: 1px solid var(--emerald-border); }
+        .score-mid  { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+        .score-low  { background: var(--rose-light); color: var(--rose); border: 1px solid var(--rose-border); }
+        .score-none { background: #f1f5f9; color: #64748b; }
+
+        /* ================= 5. صفحة الأهداف البدنية (+5 عدات أسبوعياً) ================= */
+        .fitness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .exercise-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .reps-badge-big {
+            background: var(--amber-light);
+            border: 1px solid var(--amber-border);
+            color: #92400e;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .session-bubbles {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .ex-bubble {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .ex-bubble.done {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #ffffff;
+        }
+
+        /* شريط الأيام الـ 7 داخل صفحة الأهداف البدنية */
+        .fitness-days-bar {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(60px, 1fr));
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+        .fit-day-btn {
+            padding: 8px 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .fit-day-btn.active {
+            background: var(--amber);
+            color: #ffffff;
+            border-color: var(--amber);
+        }
+
+        .fit-day-btn.trained:not(.active) {
+            background: var(--amber-light);
+            border-color: var(--amber-border);
+            color: #92400e;
+        }
+
+        .fit-day-check-btn {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--amber-border);
+            background: var(--amber-light);
+            color: #92400e;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .fit-day-check-btn.done {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #ffffff;
+        }
+
+        /* ================= النماذج والأدوات ================= */
+        .inline-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .form-input {
+            padding: 9px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.86rem;
+            background: #ffffff;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            max-width: 430px;
+            width: 100%;
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+        }
+
+        #toast-box {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 80;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.2s ease;
+        }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            padding: 16px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 640px) {
+            .dashboard-grid, .software-grid, .fitness-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-box"></div>
+
+    <!-- ================= الشريط العلوي الدائم ================= -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand" onclick="navigateTo('dashboard')">
+                    <div class="brand-logo">🧭</div>
+                    <div>
+                        <h1>مساري المرن (خطة 90 يوماً)</h1>
+                        <p>صفحة رئيسية شاملة + صفحات داخلية متخصصة لكل هدف</p>
+                    </div>
+                </div>
+
+                <div class="header-controls">
+                    <div class="week-select-box">
+                        <span>📅 الأسبوع النشط:</span>
+                        <select id="global-week-select" onchange="changeGlobalWeek(this.value)"></select>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="copyFullSummary()">📋 نسخ التقرير</button>
+                    <button type="button" class="btn btn-danger-soft" onclick="openModal('modal-reset')">🔄 ضبط المصنع</button>
+                </div>
+            </div>
+
+            <!-- شريط التنقل بين الصفحة الرئيسية والصفحات الداخلية الست -->
+            <nav class="nav-tabs-bar">
+                <div class="nav-tabs-scroll" id="top-nav-tabs">
+                    <button type="button" class="nav-tab-btn active" data-page="dashboard" onclick="navigateTo('dashboard')">🏠 الصفحة الرئيسية</button>
+                    <button type="button" class="nav-tab-btn" data-page="prayers" onclick="navigateTo('prayers')">🕌 الصلاة (10/10)</button>
+                    <button type="button" class="nav-tab-btn" data-page="quran" onclick="navigateTo('quran')">📖 القرآن الكريم</button>
+                    <button type="button" class="nav-tab-btn" data-page="career" onclick="navigateTo('career')">💻 المهنية (عملي)</button>
+                    <button type="button" class="nav-tab-btn" data-page="study" onclick="navigateTo('study')">📚 شهادة FMAA</button>
+                    <button type="button" class="nav-tab-btn" data-page="fitness" onclick="navigateTo('fitness')">💪 البدنية (+5 أسبوعياً)</button>
+                    <button type="button" class="nav-tab-btn" data-page="social" onclick="navigateTo('social')">🤝 الاجتماعية</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= المحتوى الرئيسي (الصفحات) ================= -->
+    <main class="container">
+
+        <!-- ========================================================= -->
+        <!-- الصفحة 0: الصفحة الرئيسية للأهداف العامة (Dashboard)     -->
+        <!-- ========================================================= -->
+        <section id="page-dashboard" class="view-page active">
+            <!-- شريط الإنجاز الكلي للربع السنوي -->
+            <div class="hero-overview">
+                <div>
+                    <div style="font-size: 0.8rem; color: #5eead4; font-weight: 800;">🎯 الإنجاز الكلي لخطة الثلاثة أشهر (12 أسبوعاً)</div>
+                    <div style="display: flex; align-items: baseline; gap: 10px; margin: 6px 0 10px;">
+                        <span id="dash-total-pct" style="font-size: 2.3rem; font-weight: 800; color: #ffffff;">0%</span>
+                        <span style="font-size: 0.85rem; color: #cbd5e1;">متوسط التقدم عبر جميع المحاور</span>
+                    </div>
+                    <div class="progress-track dark-track">
+                        <div id="dash-total-bar" class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #14b8a6, #10b981);"></div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px;">
+                    <div style="font-size: 0.82rem; font-weight: 800; color: #fbbf24; margin-bottom: 4px;">💡 كيف تستخدم النظام بمرونة؟</div>
+                    <p style="font-size: 0.8rem; color: #e2e8f0;">
+                        اختر أي بطاقة هدف بالأسفل للدخول إلى صفحتها الخاصة والتسجيل بضغطة زر. لا تشترط الكمال؛ الاستمرارية البسيطة كل أسبوع تصنع الفارق.
+                    </p>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات الأهداف العامة الست -->
+            <div id="dashboard-cards-grid" class="dashboard-grid"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الداخلية 1: متابعة الصلوات الخمس (10/10)           -->
+        <!-- ========================================================= -->
+        <section id="page-prayers" class="view-page">
+            <div class="subpage-header">
+                <div class="subpage-title-group">
+                    <div class="subpage-icon" style="background: var(--emerald-light); color: var(--emerald);">🕌</div>
+                    <div>
+                        <h2>متابعة الصلوات الخمس بالدرجات (الأسبوع <span class="lbl-active-week">1</span>)</h2>
+                        <p>قيّم صلواتك اليومية بضغطة واحدة من <strong>10 درجات</strong> لتحفيز المحافظة على الجماعة والوقت</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">🏠 العودة للرئيسية</button>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-box">
+                    <div class="kpi-lbl">نتيجة يوم <span id="p-day-name-kpi">السبت</span></div>
+                    <div class="kpi-num" style="color: var(--emerald);"><span id="p-daily-score">0</span> <span style="font-size: 0.95rem; color: var(--text-muted);">/ 10</span></div>
+                    <div id="p-daily-status" class="kpi-hint">اضغط على حالة كل صلاة للتسجيل</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-lbl">متوسط الأسبوع (<span class="lbl-active-week">1</span>)</div>
+                    <div class="kpi-num" style="color: var(--teal);"><span id="p-week-avg">0.0</span> <span style="font-size: 0.95rem; color: var(--text-muted);">/ 10</span></div>
+                    <div class="kpi-hint">إجمالي النقاط: <span id="p-week-total">0</span> من 70</div>
+                </div>
+            </div>
+
+            <div class="card-box" style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                    <div id="p-days-grid" class="days-grid" style="flex: 1;"></div>
+                    <button type="button" class="btn btn-emerald" onclick="markAllPrayersCongregation()">✨ تسجيل الكل جماعة (10/10)</button>
+                </div>
+
+                <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px;">
+                        <span id="p-progress-msg">حصلت اليوم في الصلاة على 0 من 10 درجات</span>
+                        <span id="p-progress-pct" style="color: var(--emerald);">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="p-progress-bar" class="progress-fill" style="width: 0%; background: var(--emerald);"></div>
+                    </div>
+                </div>
+
+                <div id="p-cards-grid" class="prayers-grid"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الداخلية 2: متابعة القرآن الكريم (بالصفحات)        -->
+        <!-- ========================================================= -->
+        <section id="page-quran" class="view-page">
+            <div class="subpage-header">
+                <div class="subpage-title-group">
+                    <div class="subpage-icon" style="background: var(--teal-light); color: var(--teal);">📖</div>
+                    <div>
+                        <h2>ورد القرآن الكريم ومتابعة الختمة</h2>
+                        <p>تابع تقدمك بعدد الصفحات المقروءة والمتبقية ومعدل قراءتك اليومي المحفز</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">🏠 العودة للرئيسية</button>
+            </div>
+
+            <!-- مؤشرات التشجيع الأربعة -->
+            <div class="kpi-grid">
+                <div class="kpi-box">
+                    <div class="kpi-lbl">إجمالي صفحات المصحف</div>
+                    <div class="kpi-num" id="q-total-pages">604</div>
+                    <div class="kpi-hint">صفحة (مصحف المدينة)</div>
+                </div>
+                <div class="kpi-box" style="border-color: var(--emerald-border); background: var(--emerald-light);">
+                    <div class="kpi-lbl" style="color: #065f46;">الصفحات المقروءة</div>
+                    <div class="kpi-num" style="color: var(--emerald);" id="q-read-pages">0</div>
+                    <div class="kpi-hint" style="color: #047857;">نسبة الختمة: <strong id="q-percent">0%</strong></div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-lbl">الصفحات المتبقية</div>
+                    <div class="kpi-num" style="color: var(--amber);" id="q-remaining-pages">604</div>
+                    <div class="kpi-hint">صفحة لإتمام الختمة</div>
+                </div>
+                <div class="kpi-box" style="border-color: var(--blue-border); background: var(--blue-light);">
+                    <div class="kpi-lbl" style="color: #1e40af;">معدل القراءة اليومي</div>
+                    <div class="kpi-num" style="color: var(--blue);"><span id="q-daily-rate">0.0</span> <span style="font-size: 0.9rem;">صفحة/يوم</span></div>
+                    <div class="kpi-hint" style="color: #1d4ed8;" id="q-est-days">ابدأ بالقراءة لحساب موعد الختمة</div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; margin-bottom: 8px;">
+                    <span>شريط التقدم نحو الختمة الكاملة</span>
+                    <span id="q-bar-label" style="color: var(--teal);">0 / 604 صفحة</span>
+                </div>
+                <div class="progress-track" style="height: 14px;">
+                    <div id="q-progress-bar" class="progress-fill" style="width: 0%; background: linear-gradient(90deg, var(--teal), var(--emerald));"></div>
+                </div>
+            </div>
+
+            <div class="quran-actions-grid">
+                <div class="card-box">
+                    <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;">⚡ تسجيل سريع للصفحات المقروءة اليوم</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">اضغط لإضافة الصفحات التي قرأتها الآن إلى رصيدك:</p>
+                    <div class="quick-pages-btns">
+                        <button type="button" class="page-add-btn" onclick="addQuranPages(1)">+ 1 صفحة</button>
+                        <button type="button" class="page-add-btn" onclick="addQuranPages(2)">+ 2 صفحتين</button>
+                        <button type="button" class="page-add-btn" onclick="addQuranPages(3)">+ 3 صفحات</button>
+                        <button type="button" class="page-add-btn" onclick="addQuranPages(4)">+ 4 صفحات</button>
+                        <button type="button" class="page-add-btn" onclick="addQuranPages(10)">+ 10 صفحات</button>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;">🎯 تحديث رقم الصفحة الحالية أو إضافة عدد مخصص</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">أضف عدداً مخصصاً إلى رصيدك أو أدخل رقم الصفحة الحالية مباشرة:</p>
+                    <div class="inline-form" style="margin-bottom: 8px;">
+                        <input type="number" id="q-custom-add-input" class="form-input" min="1" max="604" placeholder="عدد للإضافة (مثلاً: 3)" style="width: 175px;">
+                        <button type="button" class="btn btn-emerald" onclick="addQuranCustomPages()">+ إضافة العدد</button>
+                        <button type="button" class="btn btn-secondary" onclick="addQuranPages(-1)" title="تراجع صفحة">-1</button>
+                    </div>
+                    <div class="inline-form">
+                        <input type="number" id="q-direct-page-input" class="form-input" min="0" max="604" placeholder="رقم الصفحة (مثال: 45)" style="width: 175px;">
+                        <button type="button" class="btn btn-primary" onclick="setQuranCurrentPage()">حفظ رقم الصفحة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الداخلية 3: الأهداف المهنية (التطبيق العملي)        -->
+        <!-- ========================================================= -->
+        <section id="page-career" class="view-page">
+            <div class="subpage-header">
+                <div class="subpage-title-group">
+                    <div class="subpage-icon" style="background: var(--blue-light); color: var(--blue);">💻</div>
+                    <div>
+                        <h2>الأهداف المهنية والتطبيق العملي (Odoo والبرمجيات)</h2>
+                        <p>التركيز على <strong>التنفيذ العملي</strong> لكل برنامج على حدة مع إمكانية إضافة أي برنامج جديد</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">🏠 العودة للرئيسية</button>
+            </div>
+
+            <!-- إضافة برنامج جديد -->
+            <div class="card-box" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                    <h3 style="font-size: 0.98rem; font-weight: 800;">➕ إضافة برنامج أو أداة مهنية جديدة</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">مثال: Power BI، Python للمحاسبين، QuickBooks، SAP...</p>
+                </div>
+                <form class="inline-form" onsubmit="addNewSoftware(event)">
+                    <input type="text" id="new-software-name" class="form-input" placeholder="اسم البرنامج الجديد..." required style="min-width: 220px;">
+                    <button type="submit" class="btn btn-blue">+ إضافة البرنامج</button>
+                </form>
+            </div>
+
+            <!-- بطاقات البرامج ومهامها العملية -->
+            <div id="career-software-grid" class="software-grid"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الداخلية 4: دراسة شهادة FMAA                       -->
+        <!-- ========================================================= -->
+        <section id="page-study" class="view-page">
+            <div class="subpage-header">
+                <div class="subpage-title-group">
+                    <div class="subpage-icon" style="background: var(--indigo-light); color: var(--indigo);">📚</div>
+                    <div>
+                        <h2>دراسة شهادة FMAA (المذاكرة + نسبة النجاح في الأسئلة)</h2>
+                        <p>مقسمة حسب أقسام الشهادة الرسمية الخمسة مع حساب نسبة نجاحك في الأسئلة لكل قسم</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">🏠 العودة للرئيسية</button>
+            </div>
+
+            <!-- ملخص الشهادة -->
+            <div class="kpi-grid">
+                <div class="kpi-box">
+                    <div class="kpi-lbl">الأقسام المُنجزة مذاكرةً</div>
+                    <div class="kpi-num" style="color: var(--indigo);"><span id="fmaa-studied-count">0</span> <span style="font-size: 0.95rem; color: var(--text-muted);">/ <span id="fmaa-total-count">5</span></span></div>
+                    <div class="kpi-hint">نسبة إنجاز المنهج: <strong id="fmaa-study-pct">0%</strong></div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-lbl">متوسط نسبة النجاح في الأسئلة</div>
+                    <div class="kpi-num" style="color: var(--emerald);" id="fmaa-avg-score">0%</div>
+                    <div class="kpi-hint">درجة النجاح المستهدفة في الاختبار: 75%+</div>
+                </div>
+            </div>
+
+            <!-- إضافة قسم أو وحدة فرعية -->
+            <div class="card-box" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                    <h3 style="font-size: 0.95rem; font-weight: 800;">➕ إضافة قسم أو وحدة فرعية للمتابعة</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">يمكنك إضافة أي موضوع فرعي وتسجيل مذاكرته ونسبة نجاح أسئلته</p>
+                </div>
+                <form class="inline-form" onsubmit="addFmaaSection(event)">
+                    <input type="text" id="new-fmaa-title" class="form-input" placeholder="عنوان القسم أو الوحدة..." required style="min-width: 220px;">
+                    <input type="text" id="new-fmaa-weight" class="form-input" placeholder="الوزن % (اختياري)" style="width: 130px;">
+                    <button type="submit" class="btn btn-indigo">+ إضافة قسم</button>
+                </form>
+            </div>
+
+            <!-- قائمة أقسام الشهادة -->
+            <div id="fmaa-sections-container" class="fmaa-sections-list"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الداخلية 5: الأهداف البدنية (+5 عدات كل أسبوع)     -->
+        <!-- ========================================================= -->
+        <section id="page-fitness" class="view-page">
+            <div class="subpage-header">
+                <div class="subpage-title-group">
+                    <div class="subpage-icon" style="background: var(--amber-light); color: var(--amber);">💪</div>
+                    <div>
+                        <h2>الأهداف البدنية والتدرج الأسبوعي (5 من 5 أيام • +5 عدات)</h2>
+                        <p>الأسبوع النشط الآن: <strong>الأسبوع <span class="lbl-active-week">1</span></strong> — الهدف: <strong>5 أيام تدريب</strong> وزيادة <strong>+5 عدات</strong> أسبوعياً</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">🏠 العودة للرئيسية</button>
+            </div>
+
+            <!-- مؤشرات الأسبوع البدني (5 أيام + التقدم) -->
+            <div class="kpi-grid">
+                <div class="kpi-box" style="border-color: var(--amber-border); background: var(--amber-light);">
+                    <div class="kpi-lbl" style="color: #92400e;">أيام التدريب المكتملة</div>
+                    <div class="kpi-num" style="color: var(--amber);"><span id="fit-days-done">0</span> <span style="font-size: 0.95rem; color: #78350f;">/ 5 أيام</span></div>
+                    <div class="kpi-hint" style="color: #78350f;" id="fit-days-status">تبقّى 5 أيام لبلوغ هدف الأسبوع</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-lbl">نسبة إنجاز الهدف الأسبوعي</div>
+                    <div class="kpi-num" style="color: var(--text-main);" id="fit-week-pct">0%</div>
+                    <div class="progress-track" style="height: 8px; margin-top: 6px;">
+                        <div id="fit-week-bar" class="progress-fill" style="width: 0%; background: var(--amber);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط اختيار اليوم + زر تبديل يوم التدريب -->
+            <div class="card-box" style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                    <div style="font-weight: 800; font-size: 0.92rem;">📅 اختر يوم التدريب (الهدف: 5 من 5 أيام في الأسبوع)</div>
+                    <span class="score-pill score-mid">الهدف: 5 / 5 أيام</span>
+                </div>
+                <div id="fit-days-bar" class="fitness-days-bar"></div>
+            </div>
+
+            <!-- شرح قاعدة التدرج وإضافة تمرين -->
+            <div class="card-box" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--amber-light); border-color: var(--amber-border);">
+                <div>
+                    <div style="font-size: 0.92rem; font-weight: 800; color: #92400e;">📈 قاعدة التدرج البسيط: 10 عدات تكفي للانطلاق!</div>
+                    <p style="font-size: 0.82rem; color: #78350f;">
+                        الأسبوع (1) = <strong>10 عدات</strong> • الأسبوع (2) = <strong>15 عدة</strong> • الأسبوع (3) = <strong>20 عدة</strong> ... وهكذا (+5 عدات كل أسبوع).
+                    </p>
+                </div>
+                <form class="inline-form" onsubmit="addFitnessExercise(event)">
+                    <input type="text" id="new-ex-name" class="form-input" placeholder="اسم تمرين جديد (مثال: بلانك / نط حبل)..." required style="min-width: 210px;">
+                    <input type="number" id="new-ex-base" class="form-input" value="10" min="1" max="100" title="العدات في الأسبوع الأول" style="width: 85px;">
+                    <button type="submit" class="btn btn-amber">+ إضافة تمرين</button>
+                </form>
+            </div>
+
+            <!-- بطاقات التمارين -->
+            <div id="fitness-exercises-grid" class="fitness-grid"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الداخلية 6: الأهداف الاجتماعية (العائلة والأصدقاء)  -->
+        <!-- ========================================================= -->
+        <section id="page-social" class="view-page">
+            <div class="subpage-header">
+                <div class="subpage-title-group">
+                    <div class="subpage-icon" style="background: var(--rose-light); color: var(--rose);">🤝</div>
+                    <div>
+                        <h2>الأهداف الاجتماعية وصلة الرحم (الأسبوع <span class="lbl-active-week">1</span>)</h2>
+                        <p>خطوات بسيطة ودافئة للتواصل المستمر مع العائلة والأصدقاء المقربين</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">🏠 العودة للرئيسية</button>
+            </div>
+
+            <div class="card-box" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                    <h3 style="font-size: 0.95rem; font-weight: 800;">➕ إضافة هدف تواصل اجتماعي جديد</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">مثال: زيارة الأقارب، اتصال بصديق قديم، جلسة عائلية بدون هواتف</p>
+                </div>
+                <form class="inline-form" onsubmit="addSocialItem(event)">
+                    <input type="text" id="new-social-title" class="form-input" placeholder="عنوان التواصل..." required style="min-width: 220px;">
+                    <select id="new-social-target" class="form-input">
+                        <option value="1">مرة أسبوعياً</option>
+                        <option value="2">مرتان أسبوعياً</option>
+                        <option value="3" selected>3 مرات أسبوعياً</option>
+                        <option value="5">5 مرات أسبوعياً</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">+ إضافة</button>
+                </form>
+            </div>
+
+            <div id="social-items-grid" class="software-grid"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        جميع بياناتك محفوظة تلقائياً في متصفحك • تنقّل بسهولة بين الصفحة الرئيسية والصفحات الداخلية لكل هدف.
+    </footer>
+
+    <!-- نافذة تأكيد إعادة ضبط المصنع -->
+    <div id="modal-reset" class="modal-backdrop">
+        <div class="modal-card" style="text-align: center;">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">🔄</div>
+            <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">إعادة ضبط المصنع واستعادة الإعدادات الافتراضية؟</h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px;">
+                سيتم تصفير السجلات واستعادة الأقسام الافتراضية (الصلوات، القرآن 604 صفحة، Odoo، أقسام FMAA الخمسة، التمارين البدنية، والتواصل الاجتماعي).
+            </p>
+            <div style="display: flex; justify-content: center; gap: 10px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-reset')">إلغاء</button>
+                <button type="button" class="btn btn-danger-soft" style="background: var(--rose); color: #fff;" onclick="confirmFactoryReset()">نعم، أعد الضبط</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= المنطق البرمجي الكامل ================= -->
+    <script>
+        (function() {
+            'use strict';
+
+            const STORAGE_KEY = 'masari_multipage_v4';
+            const DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+            const PRAYERS = [
+                { id: 'fajr',    name: 'الفجر',  icon: '🌅' },
+                { id: 'dhuhr',   name: 'الظهر',  icon: '☀️' },
+                { id: 'asr',     name: 'العصر',  icon: '🌤️' },
+                { id: 'maghrib', name: 'المغرب', icon: '🌇' },
+                { id: 'isha',    name: 'العشاء', icon: '🌙' }
+            ];
+
+            const PRAYER_OPTIONS = [
+                { key: 'congregation', label: 'جماعة',    pts: 2,   btnClass: 'selected-congregation' },
+                { key: 'ontime',       label: 'فردية',    pts: 1.5, btnClass: 'selected-ontime' },
+                { key: 'late',         label: 'متأخرة',   pts: 0.5, btnClass: 'selected-late' },
+                { key: 'missed',       label: 'لم تُصلَّ', pts: 0,   btnClass: 'selected-missed' }
+            ];
+
+            function getDefaultState() {
+                return {
+                    activePage: 'dashboard',
+                    currentWeek: 1,
+                    selectedDay: 0,
+                    // 1. الصلاة
+                    prayers: {},
+                    // 2. القرآن الكريم
+                    quran: {
+                        totalPages: 604,
+                        readPages: 0,
+                        activeDaysCount: 0,
+                        lastLoggedDate: ''
+                    },
+                    // 3. الأهداف المهنية (التطبيق العملي لكل برنامج)
+                    careerPrograms: [
+                        {
+                            id: 'prog_odoo',
+                            name: 'نظام Odoo (تطبيق عملي)',
+                            tasks: [
+                                { id: 'od_1', title: 'تثبيت قاعدة البيانات وإعداد بيانات الشركة والعملات', done: false },
+                                { id: 'od_2', title: 'بناء دليل الحسابات والضرائب والقيود الافتتاحية عملياً', done: false },
+                                { id: 'od_3', title: 'تطبيق دورة المبيعات الكاملة (عرض سعر -> أمر بيع -> فاتورة -> تحصيل)', done: false },
+                                { id: 'od_4', title: 'تطبيق دورة المشتريات واستلام المخزون وتقييمه', done: false },
+                                { id: 'od_5', title: 'استخراج ميزان المراجعة وقائمة الدخل والمركز المالي', done: false }
+                            ]
+                        },
+                        {
+                            id: 'prog_excel',
+                            name: 'Excel المتقدم وتحليل البيانات',
+                            tasks: [
+                                { id: 'ex_1', title: 'بناء لوحة مؤشرات مالية تفاعلية (Pivot Tables & Charts)', done: false },
+                                { id: 'ex_2', title: 'تنظيف ودمج البيانات باستخدام Power Query', done: false },
+                                { id: 'ex_3', title: 'تطبيق دوال البحث المتقدمة (XLOOKUP / INDEX-MATCH)', done: false }
+                            ]
+                        }
+                    ],
+                    // 4. شهادة FMAA (الأقسام الخمسة الرسمية + أقسام فرعية + نسبة النجاح في الأسئلة)
+                    fmaaSections: [
+                        { id: 'fm_1', title: '1. المحاسبة العامة والإدارة المالية (General Accounting & Financial Management)', weight: '25%', studied: false, totalQ: 0, correctQ: 0, subsections: [] },
+                        { id: 'fm_2', title: '2. إعداد وتحليل القوائم المالية (Financial Statement Preparation & Analysis)', weight: '25%', studied: false, totalQ: 0, correctQ: 0, subsections: [] },
+                        { id: 'fm_3', title: '3. التخطيط والموازنات (Planning and Budgeting)', weight: '20%', studied: false, totalQ: 0, correctQ: 0, subsections: [] },
+                        { id: 'fm_4', title: '4. إدارة التكاليف ومقاييس الأداء (Cost Management & Performance Metrics)', weight: '20%', studied: false, totalQ: 0, correctQ: 0, subsections: [] },
+                        { id: 'fm_5', title: '5. أخلاقيات المهنة (Professional Ethics)', weight: '10%', studied: false, totalQ: 0, correctQ: 0, subsections: [] }
+                    ],
+                    // 5. الأهداف البدنية (+5 عدات كل أسبوع، هدف 5 أيام/أسبوع)
+                    fitnessExercises: [
+                        { id: 'ex_pushups', name: 'تمرين الضغط (Push-ups)', baseReps: 10, sessionsTarget: 5, progress: {}, days: {} },
+                        { id: 'ex_situps',  name: 'تمرين البطن (Sit-ups)', baseReps: 10, sessionsTarget: 5, progress: {}, days: {} },
+                        { id: 'ex_pullups', name: 'تمرين العقلة (Pull-ups)', baseReps: 10, sessionsTarget: 5, progress: {}, days: {} },
+                        { id: 'ex_squats',  name: 'تمرين القرفصاء (Squats)', baseReps: 10, sessionsTarget: 5, progress: {}, days: {} }
+                    ],
+                    // 6. الأهداف الاجتماعية
+                    socialItems: [
+                        { id: 'soc_1', title: 'جلسة عائلية دافئة أو زيارة صلة رحم', target: 3, progress: {} },
+                        { id: 'soc_2', title: 'التواصل أو اللقاء مع صديق مقرب للاطمئنان', target: 2, progress: {} }
+                    ]
+                };
+            }
+
+            function loadState() {
+                const fresh = getDefaultState();
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return fresh;
+                    const parsed = JSON.parse(raw);
+                    return {
+                        ...fresh,
+                        ...parsed,
+                        activePage: typeof parsed.activePage === 'string' ? parsed.activePage : fresh.activePage,
+                        currentWeek: Math.max(1, Math.min(12, parseInt(parsed.currentWeek, 10) || fresh.currentWeek)),
+                        selectedDay: Math.max(0, Math.min(6, parseInt(parsed.selectedDay, 10) || 0)),
+                        prayers: parsed.prayers && typeof parsed.prayers === 'object' ? parsed.prayers : fresh.prayers,
+                        quran: { ...fresh.quran, ...(parsed.quran || {}) },
+                        careerPrograms: Array.isArray(parsed.careerPrograms) && parsed.careerPrograms.length
+                            ? parsed.careerPrograms
+                            : fresh.careerPrograms,
+                        fmaaSections: Array.isArray(parsed.fmaaSections) && parsed.fmaaSections.length
+                            ? parsed.fmaaSections.map(sec => ({
+                                ...sec,
+                                subsections: Array.isArray(sec.subsections) ? sec.subsections : []
+                            }))
+                            : fresh.fmaaSections,
+                        fitnessExercises: Array.isArray(parsed.fitnessExercises) && parsed.fitnessExercises.length ? parsed.fitnessExercises : fresh.fitnessExercises,
+                        socialItems: Array.isArray(parsed.socialItems) && parsed.socialItems.length ? parsed.socialItems : fresh.socialItems
+                    };
+                } catch (e) {
+                    return fresh;
+                }
+            }
+
+            let state = loadState();
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {
+                    showToast('تنبيه: تعذر الحفظ في المتصفح');
+                }
+            }
+
+            function showToast(msg) {
+                const box = document.getElementById('toast-box');
+                const item = document.createElement('div');
+                item.className = 'toast-item';
+                item.textContent = msg;
+                box.appendChild(item);
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    setTimeout(() => item.remove(), 220);
+                }, 2200);
+            }
+
+            // ================= التنقل بين الصفحة الرئيسية والصفحات الداخلية =================
+            window.navigateTo = function(pageId) {
+                state.activePage = pageId;
+                saveState();
+
+                document.querySelectorAll('.view-page').forEach(sec => sec.classList.remove('active'));
+                const targetSec = document.getElementById('page-' + pageId);
+                if (targetSec) targetSec.classList.add('active');
+
+                document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
+                });
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                renderAll();
+            };
+
+            window.changeGlobalWeek = function(weekVal) {
+                state.currentWeek = Math.max(1, Math.min(12, parseInt(weekVal, 10) || 1));
+                saveState();
+                renderAll();
+            };
+
+            // ================= الحسابات المشتركة لجميع المحاور =================
+            function getPrayerPts(key) {
+                const opt = PRAYER_OPTIONS.find(o => o.key === key);
+                return opt ? opt.pts : 0;
+            }
+
+            function getDailyPrayerScore(week, dayIdx) {
+                let sum = 0;
+                PRAYERS.forEach(p => {
+                    const key = (state.prayers[week] && state.prayers[week][dayIdx] && state.prayers[week][dayIdx][p.id]) || 'missed';
+                    sum += getPrayerPts(key);
+                });
+                return Math.round(sum * 10) / 10;
+            }
+
+            function getWeeklyPrayerStats(week) {
+                let total = 0;
+                for (let d = 0; d < 7; d++) {
+                    total += getDailyPrayerScore(week, d);
+                }
+                total = Math.round(total * 10) / 10;
+                const avg = Math.round((total / 7) * 10) / 10;
+                const percent = Math.min(100, Math.round((total / 70) * 100));
+                return { total, avg, percent };
+            }
+
+            function getQuranStats() {
+                const total = Math.max(1, Number(state.quran && state.quran.totalPages) || 604);
+                const read = Math.max(0, Math.min(total, Number(state.quran && state.quran.readPages) || 0));
+                const remaining = Math.max(0, total - read);
+                const percent = Math.min(100, Math.round((read / total) * 100));
+                const activeDays = Math.max(0, Number(state.quran && state.quran.activeDaysCount) || 0);
+                const dailyRate = activeDays > 0 ? Math.round((read / activeDays) * 10) / 10 : 0;
+                const estDays = dailyRate > 0 ? Math.ceil(remaining / dailyRate) : 0;
+                return { total, read, remaining, percent, dailyRate, estDays };
+            }
+
+            function getCareerStats() {
+                const programs = Array.isArray(state.careerPrograms) ? state.careerPrograms : [];
+                let totalTasks = 0;
+                let doneTasks = 0;
+                programs.forEach(prog => {
+                    const tasks = Array.isArray(prog.tasks) ? prog.tasks : [];
+                    totalTasks += tasks.length;
+                    doneTasks += tasks.filter(t => t && t.done).length;
+                });
+                const percent = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
+                return { programsCount: programs.length, totalTasks, doneTasks, percent };
+            }
+
+            function getFmaaSectionTotals(sec) {
+                const subs = Array.isArray(sec.subsections) ? sec.subsections : [];
+                if (subs.length > 0) {
+                    let totalQ = 0;
+                    let correctQ = 0;
+                    let studiedSubs = 0;
+                    subs.forEach(sub => {
+                        totalQ += Math.max(0, Number(sub.totalQ) || 0);
+                        correctQ += Math.max(0, Number(sub.correctQ) || 0);
+                        if (sub.studied) studiedSubs++;
+                    });
+                    const allStudied = studiedSubs === subs.length;
+                    const studyRatio = studiedSubs / subs.length;
+                    return {
+                        hasSubs: true,
+                        subsCount: subs.length,
+                        studiedSubs,
+                        studied: allStudied,
+                        studyRatio,
+                        totalQ,
+                        correctQ
+                    };
+                }
+                return {
+                    hasSubs: false,
+                    subsCount: 0,
+                    studiedSubs: 0,
+                    studied: !!sec.studied,
+                    studyRatio: sec.studied ? 1 : 0,
+                    totalQ: Math.max(0, Number(sec.totalQ) || 0),
+                    correctQ: Math.max(0, Number(sec.correctQ) || 0)
+                };
+            }
+
+            function getFmaaStats() {
+                const total = state.fmaaSections.length;
+                let studiedCount = 0;
+                let studyRatioSum = 0;
+                let scoreSum = 0;
+                let testedSections = 0;
+
+                state.fmaaSections.forEach(sec => {
+                    const info = getFmaaSectionTotals(sec);
+                    if (info.studied) studiedCount++;
+                    studyRatioSum += info.studyRatio;
+                    if (info.totalQ > 0) {
+                        scoreSum += Math.round((info.correctQ / info.totalQ) * 100);
+                        testedSections++;
+                    }
+                });
+
+                const studyPct = total === 0 ? 0 : Math.round((studyRatioSum / total) * 100);
+                const avgScore = testedSections === 0 ? 0 : Math.round(scoreSum / testedSections);
+                const overallPct = Math.round((studyPct * 0.6) + (avgScore * 0.4));
+                return { total, studiedCount, studyPct, avgScore, testedSections, overallPct };
+            }
+
+            function getTargetRepsForWeek(baseReps, week) {
+                return (Number(baseReps) || 10) + ((week - 1) * 5);
+            }
+
+            function getFitnessWeeklyStats(week) {
+                const targetDays = 5;
+                const trainedDaysSet = new Set();
+                let targetSessions = 0;
+                let doneSessions = 0;
+
+                state.fitnessExercises.forEach(ex => {
+                    const t = 5; // فرض هدف 5 أيام في الأسبوع
+                    const weekDaysObj = (ex.days && ex.days[week]) || {};
+                    let dayCount = 0;
+
+                    for (let d = 0; d < 7; d++) {
+                        if (weekDaysObj[d]) {
+                            dayCount++;
+                            trainedDaysSet.add(d);
+                        }
+                    }
+
+                    // التوافق مع البيانات القديمة (progress[week]) إذا لم تُسجّل أيام بعد
+                    const legacyDone = Math.min(t, (ex.progress && ex.progress[week]) || 0);
+                    const effectiveDone = dayCount > 0 ? Math.min(t, dayCount) : legacyDone;
+
+                    targetSessions += t;
+                    doneSessions += effectiveDone;
+                });
+
+                const trainedDaysCount = Math.min(targetDays, trainedDaysSet.size || (state.fitnessExercises.length ? Math.round(doneSessions / state.fitnessExercises.length) : 0));
+                const percent = targetSessions === 0 ? 0 : Math.min(100, Math.round((doneSessions / targetSessions) * 100));
+                return { targetDays, trainedDaysCount, targetSessions, doneSessions, percent };
+            }
+
+            function getSocialWeeklyStats(week) {
+                let target = 0;
+                let done = 0;
+                state.socialItems.forEach(item => {
+                    const t = Number(item.target) || 1;
+                    const d = Math.min(t, (item.progress && item.progress[week]) || 0);
+                    target += t;
+                    done += d;
+                });
+                const percent = target === 0 ? 0 : Math.round((done / target) * 100);
+                return { target, done, percent };
+            }
+
+            // ================= 0. عرض الصفحة الرئيسية (Dashboard) =================
+            function renderDashboard() {
+                const w = state.currentWeek;
+                const pStats = getWeeklyPrayerStats(w);
+                const qStats = getQuranStats();
+                const cStats = getCareerStats();
+                const fStats = getFmaaStats();
+                const fitStats = getFitnessWeeklyStats(w);
+                const socStats = getSocialWeeklyStats(w);
+
+                const overallPct = Math.round((pStats.percent + qStats.percent + cStats.percent + fStats.overallPct + fitStats.percent + socStats.percent) / 6);
+                document.getElementById('dash-total-pct').textContent = overallPct + '%';
+                document.getElementById('dash-total-bar').style.width = overallPct + '%';
+
+                const cardsData = [
+                    {
+                        page: 'prayers',
+                        icon: '🕌',
+                        iconBg: 'var(--emerald-light)',
+                        iconColor: 'var(--emerald)',
+                        barColor: 'var(--emerald)',
+                        title: '1. المحافظة على الصلوات الخمس',
+                        sub: 'تقييم يومي بالدرجات من 10 حسب الجماعة والوقت',
+                        percent: pStats.percent,
+                        metrics: [
+                            { val: getDailyPrayerScore(w, state.selectedDay) + '/10', lbl: 'درجة ' + DAYS[state.selectedDay] },
+                            { val: pStats.avg + '/10', lbl: 'متوسط الأسبوع' },
+                            { val: pStats.total + '/70', lbl: 'نقاط الأسبوع' }
+                        ],
+                        cta: 'افتح سجل الصلوات ←'
+                    },
+                    {
+                        page: 'quran',
+                        icon: '📖',
+                        iconBg: 'var(--teal-light)',
+                        iconColor: 'var(--teal)',
+                        barColor: 'var(--teal)',
+                        title: '2. ورد القرآن الكريم (الختمة)',
+                        sub: 'متابعة عدد الصفحات المقروءة ومعدل القراءة اليومي',
+                        percent: qStats.percent,
+                        metrics: [
+                            { val: qStats.read + ' ص', lbl: 'المقروءة' },
+                            { val: qStats.remaining + ' ص', lbl: 'المتبقية' },
+                            { val: qStats.dailyRate + ' ص/يوم', lbl: 'معدل القراءة' }
+                        ],
+                        cta: 'سجّل صفحاتك الآن ←'
+                    },
+                    {
+                        page: 'career',
+                        icon: '💻',
+                        iconBg: 'var(--blue-light)',
+                        iconColor: 'var(--blue)',
+                        barColor: 'var(--blue)',
+                        title: '3. الأهداف المهنية (Odoo والبرمجيات)',
+                        sub: 'التطبيق العملي المنفصل لكل برنامج مهني',
+                        percent: cStats.percent,
+                        metrics: [
+                            { val: cStats.programsCount, lbl: 'البرامج النشطة' },
+                            { val: cStats.doneTasks + '/' + cStats.totalTasks, lbl: 'تطبيقات عملية' },
+                            { val: cStats.percent + '%', lbl: 'نسبة الإتقان' }
+                        ],
+                        cta: 'افتح التطبيق العملي ←'
+                    },
+                    {
+                        page: 'study',
+                        icon: '📚',
+                        iconBg: 'var(--indigo-light)',
+                        iconColor: 'var(--indigo)',
+                        barColor: 'var(--indigo)',
+                        title: '4. دراسة شهادة FMAA',
+                        sub: 'أقسام الشهادة + المذاكرة + نسبة النجاح في الأسئلة',
+                        percent: fStats.overallPct,
+                        metrics: [
+                            { val: fStats.studiedCount + '/' + fStats.total, lbl: 'أقسام تمت مذاكرتها' },
+                            { val: fStats.avgScore + '%', lbl: 'نسبة نجاح الأسئلة' },
+                            { val: fStats.testedSections, lbl: 'أقسام مُختبرة' }
+                        ],
+                        cta: 'افتح أقسام الشهادة ←'
+                    },
+                    {
+                        page: 'fitness',
+                        icon: '💪',
+                        iconBg: 'var(--amber-light)',
+                        iconColor: 'var(--amber)',
+                        barColor: 'var(--amber)',
+                        title: '5. الأهداف البدنية (5/5 أيام • +5 عدات)',
+                        sub: `المستهدف في الأسبوع (${w}): ${getTargetRepsForWeek(10, w)} عدة • 5 أيام تدريب`,
+                        percent: fitStats.percent,
+                        metrics: [
+                            { val: fitStats.trainedDaysCount + '/5 أيام', lbl: 'أيام التدريب' },
+                            { val: getTargetRepsForWeek(10, w) + ' عدة', lbl: 'هدف الأسبوع ' + w },
+                            { val: fitStats.percent + '%', lbl: 'إنجاز الأسبوع' }
+                        ],
+                        cta: 'افتح التمارين الرياضية ←'
+                    },
+                    {
+                        page: 'social',
+                        icon: '🤝',
+                        iconBg: 'var(--rose-light)',
+                        iconColor: 'var(--rose)',
+                        barColor: 'var(--rose)',
+                        title: '6. الأهداف الاجتماعية وصلة الرحم',
+                        sub: 'التواصل الدافئ والمنتظم مع العائلة والأصدقاء',
+                        percent: socStats.percent,
+                        metrics: [
+                            { val: socStats.done + '/' + socStats.target, lbl: 'مرات التواصل' },
+                            { val: state.socialItems.length, lbl: 'عادات التواصل' },
+                            { val: socStats.percent + '%', lbl: 'إنجاز الأسبوع' }
+                        ],
+                        cta: 'افتح سجل التواصل ←'
+                    }
+                ];
+
+                const grid = document.getElementById('dashboard-cards-grid');
+                grid.innerHTML = '';
+
+                cardsData.forEach(c => {
+                    const card = document.createElement('div');
+                    card.className = 'dash-card';
+                    card.onclick = () => navigateTo(c.page);
+
+                    let metricsHtml = '';
+                    c.metrics.forEach(m => {
+                        metricsHtml += `
+                            <div>
+                                <div class="dash-metric-val">${m.val}</div>
+                                <div class="dash-metric-lbl">${m.lbl}</div>
+                            </div>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="dash-card-top">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div class="dash-card-icon" style="background: ${c.iconBg}; color: ${c.iconColor};">${c.icon}</div>
+                                    <div>
+                                        <div class="dash-card-title">${c.title}</div>
+                                        <div class="dash-card-sub">${c.sub}</div>
+                                    </div>
+                                </div>
+                                <span style="font-size: 0.85rem; font-weight: 800; color: ${c.iconColor};">${c.percent}%</span>
+                            </div>
+
+                            <div class="progress-track" style="height: 8px; margin: 14px 0;">
+                                <div class="progress-fill" style="width: ${c.percent}%; background: ${c.barColor};"></div>
+                            </div>
+
+                            <div class="dash-metrics-row">
+                                ${metricsHtml}
+                            </div>
+                        </div>
+
+                        <div class="dash-card-footer" style="color: ${c.iconColor};">
+                            <span>الدخول إلى الصفحة التفصيلية</span>
+                            <span>${c.cta}</span>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // ================= 1. صفحة الصلوات الخمس =================
+            window.selectPrayerDay = function(dayIdx) {
+                state.selectedDay = dayIdx;
+                saveState();
+                renderPrayersPage();
+            };
+
+            window.setPrayerGrade = function(prayerId, optKey) {
+                const w = state.currentWeek;
+                const d = state.selectedDay;
+                if (!state.prayers[w]) state.prayers[w] = {};
+                if (!state.prayers[w][d]) state.prayers[w][d] = {};
+                state.prayers[w][d][prayerId] = optKey;
+                saveState();
+                renderPrayersPage();
+                if (getDailyPrayerScore(w, d) === 10) {
+                    showToast('ما شاء الله! حصلت اليوم على 10 من 10 في الصلاة 🌟');
+                }
+            };
+
+            window.markAllPrayersCongregation = function() {
+                const w = state.currentWeek;
+                const d = state.selectedDay;
+                if (!state.prayers[w]) state.prayers[w] = {};
+                state.prayers[w][d] = {
+                    fajr: 'congregation', dhuhr: 'congregation', asr: 'congregation', maghrib: 'congregation', isha: 'congregation'
+                };
+                saveState();
+                renderPrayersPage();
+                showToast(`تم تسجيل جميع صلوات ${DAYS[d]} جماعة (10/10) 🌟`);
+            };
+
+            function renderPrayersPage() {
+                const w = state.currentWeek;
+                const d = state.selectedDay;
+                const dailyScore = getDailyPrayerScore(w, d);
+                const dailyPct = Math.round((dailyScore / 10) * 100);
+                const wStats = getWeeklyPrayerStats(w);
+
+                document.getElementById('p-day-name-kpi').textContent = DAYS[d];
+                document.getElementById('p-daily-score').textContent = dailyScore;
+                document.getElementById('p-week-avg').textContent = wStats.avg;
+                document.getElementById('p-week-total').textContent = wStats.total;
+                document.getElementById('p-progress-msg').textContent = `حصلت يوم ${DAYS[d]} في الصلاة على ${dailyScore} من 10 درجات`;
+                document.getElementById('p-progress-pct').textContent = dailyPct + '%';
+                document.getElementById('p-progress-bar').style.width = dailyPct + '%';
+
+                const daysGrid = document.getElementById('p-days-grid');
+                daysGrid.innerHTML = '';
+                DAYS.forEach((name, idx) => {
+                    const s = getDailyPrayerScore(w, idx);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'day-tab' + (idx === d ? ' active' : '');
+                    btn.onclick = () => selectPrayerDay(idx);
+                    btn.innerHTML = `<span>${name}</span><span style="font-size: 0.72rem; opacity: 0.9;">${s}/10</span>`;
+                    daysGrid.appendChild(btn);
+                });
+
+                const cardsGrid = document.getElementById('p-cards-grid');
+                cardsGrid.innerHTML = '';
+                PRAYERS.forEach(p => {
+                    const curKey = (state.prayers[w] && state.prayers[w][d] && state.prayers[w][d][p.id]) || 'missed';
+                    const pts = getPrayerPts(curKey);
+                    const card = document.createElement('div');
+                    card.className = `prayer-card lvl-${curKey}`;
+
+                    let optsHtml = '';
+                    PRAYER_OPTIONS.forEach(opt => {
+                        const isSel = opt.key === curKey;
+                        optsHtml += `
+                            <button type="button" class="p-opt-btn ${isSel ? opt.btnClass : ''}" onclick="setPrayerGrade('${p.id}', '${opt.key}')">
+                                <span>${opt.label}</span>
+                                <span style="font-size: 0.68rem; opacity: 0.85;">${opt.pts} د</span>
+                            </button>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.06);">
+                            <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem;">
+                                <span>${p.icon}</span><span>${p.name}</span>
+                            </div>
+                            <span style="font-size: 0.78rem; font-weight: 800; background: #f1f5f9; padding: 2px 8px; border-radius: 8px;">${pts} / 2</span>
+                        </div>
+                        <div class="prayer-opts-grid">${optsHtml}</div>
+                    `;
+                    cardsGrid.appendChild(card);
+                });
+            }
+
+            // ================= 2. صفحة القرآن الكريم =================
+            window.addQuranPages = function(delta) {
+                const total = state.quran.totalPages || 604;
+                const nextRead = Math.max(0, Math.min(total, (state.quran.readPages || 0) + delta));
+                state.quran.readPages = nextRead;
+
+                if (delta > 0) {
+                    const todayStr = new Date().toDateString();
+                    if (state.quran.lastLoggedDate !== todayStr) {
+                        state.quran.activeDaysCount = (state.quran.activeDaysCount || 0) + 1;
+                        state.quran.lastLoggedDate = todayStr;
+                    }
+                }
+                saveState();
+                renderQuranPage();
+                if (delta > 0) showToast(`تمت إضافة ${delta} صفحة إلى وردك القرآني 📖`);
+            };
+
+            window.addQuranCustomPages = function() {
+                const input = document.getElementById('q-custom-add-input');
+                if (!input) return;
+                const val = parseInt(input.value, 10);
+                if (isNaN(val) || val <= 0) {
+                    showToast('أدخل عدداً أكبر من صفر للإضافة');
+                    return;
+                }
+                input.value = '';
+                window.addQuranPages(val);
+            };
+
+            window.setQuranCurrentPage = function() {
+                const input = document.getElementById('q-direct-page-input');
+                const val = parseInt(input.value, 10);
+                if (isNaN(val) || val < 0) return;
+                const total = state.quran.totalPages || 604;
+                state.quran.readPages = Math.min(total, val);
+                if ((state.quran.activeDaysCount || 0) === 0 && val > 0) {
+                    state.quran.activeDaysCount = 1;
+                    state.quran.lastLoggedDate = new Date().toDateString();
+                }
+                input.value = '';
+                saveState();
+                renderQuranPage();
+                showToast(`تم تحديث تقدمك إلى الصفحة ${state.quran.readPages} ✅`);
+            };
+
+            function renderQuranPage() {
+                const stats = getQuranStats();
+                document.getElementById('q-total-pages').textContent = stats.total;
+                document.getElementById('q-read-pages').textContent = stats.read;
+                document.getElementById('q-remaining-pages').textContent = stats.remaining;
+                document.getElementById('q-percent').textContent = stats.percent + '%';
+                document.getElementById('q-daily-rate').textContent = stats.dailyRate;
+                document.getElementById('q-bar-label').textContent = `${stats.read} / ${stats.total} صفحة (${stats.percent}%)`;
+                document.getElementById('q-progress-bar').style.width = stats.percent + '%';
+
+                const estEl = document.getElementById('q-est-days');
+                if (stats.read >= stats.total) {
+                    estEl.textContent = 'مبارك! أتممت ختمة القرآن الكريم 🎉';
+                } else if (stats.estDays > 0) {
+                    estEl.textContent = `متوقع الختم خلال ${stats.estDays} يوماً بهذا المعدل`;
+                } else {
+                    estEl.textContent = 'سجّل صفحات اليوم لحساب موعد الختمة';
+                }
+            }
+
+            // ================= 3. صفحة الأهداف المهنية (التطبيق العملي) =================
+            window.addNewSoftware = function(e) {
+                e.preventDefault();
+                const input = document.getElementById('new-software-name');
+                const name = input.value.trim();
+                if (!name) return;
+                state.careerPrograms.push({
+                    id: 'prog_' + Date.now(),
+                    name: name,
+                    tasks: [
+                        { id: 'pt_' + Date.now(), title: 'التعرف على واجهة البرنامج وإعداد بيئة العمل عملياً', done: false }
+                    ]
+                });
+                input.value = '';
+                saveState();
+                renderCareerPage();
+                showToast(`تمت إضافة برنامج "${name}" بنجاح 💻`);
+            };
+
+            window.deleteSoftwareProgram = function(progId) {
+                state.careerPrograms = state.careerPrograms.filter(p => p.id !== progId);
+                saveState();
+                renderCareerPage();
+                showToast('تم حذف البرنامج');
+            };
+
+            window.addSoftwareTask = function(e, progId) {
+                e.preventDefault();
+                const input = document.getElementById('input-task-' + progId);
+                const title = input.value.trim();
+                if (!title) return;
+                const prog = state.careerPrograms.find(p => p.id === progId);
+                if (prog) {
+                    prog.tasks.push({ id: 'pt_' + Date.now(), title, done: false });
+                    input.value = '';
+                    saveState();
+                    renderCareerPage();
+                    showToast('تمت إضافة التطبيق العملي ✅');
+                }
+            };
+
+            window.toggleSoftwareTask = function(progId, taskId) {
+                const prog = state.careerPrograms.find(p => p.id === progId);
+                if (!prog) return;
+                const task = prog.tasks.find(t => t.id === taskId);
+                if (task) {
+                    task.done = !task.done;
+                    saveState();
+                    renderCareerPage();
+                    if (task.done) showToast('أحسنت! تم إنجاز التطبيق العملي 🎯');
+                }
+            };
+
+            window.deleteSoftwareTask = function(progId, taskId) {
+                const prog = state.careerPrograms.find(p => p.id === progId);
+                if (!prog) return;
+                prog.tasks = prog.tasks.filter(t => t.id !== taskId);
+                saveState();
+                renderCareerPage();
+            };
+
+            function renderCareerPage() {
+                const grid = document.getElementById('career-software-grid');
+                grid.innerHTML = '';
+
+                state.careerPrograms.forEach(prog => {
+                    const total = prog.tasks.length;
+                    const done = prog.tasks.filter(t => t.done).length;
+                    const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+                    let tasksHtml = '';
+                    prog.tasks.forEach(t => {
+                        tasksHtml += `
+                            <div class="lab-item ${t.done ? 'done' : ''}">
+                                <div class="lab-check-wrap" onclick="toggleSoftwareTask('${prog.id}', '${t.id}')">
+                                    <div class="lab-checkbox">✓</div>
+                                    <span class="lab-text" style="font-size: 0.86rem; font-weight: 700;">${t.title}</span>
+                                </div>
+                                <button type="button" class="btn btn-danger-soft" style="padding: 3px 7px; font-size: 0.72rem;" onclick="deleteSoftwareTask('${prog.id}', '${t.id}')">✕</button>
+                            </div>
+                        `;
+                    });
+
+                    const card = document.createElement('div');
+                    card.className = 'software-card';
+                    card.innerHTML = `
+                        <div class="software-card-head">
+                            <div>
+                                <h3 style="font-size: 1rem; font-weight: 800; color: #1e3a8a;">💻 ${prog.name}</h3>
+                                <div style="font-size: 0.76rem; color: #1d4ed8;">التطبيقات المنجزة: ${done} من ${total} (${pct}%)</div>
+                            </div>
+                            <button type="button" class="btn btn-danger-soft" style="padding: 4px 8px; font-size: 0.74rem;" onclick="deleteSoftwareProgram('${prog.id}')">حذف</button>
+                        </div>
+                        <div class="software-card-body">
+                            <div class="progress-track" style="height: 8px;">
+                                <div class="progress-fill" style="width: ${pct}%; background: var(--blue);"></div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                                ${tasksHtml}
+                            </div>
+                            <form class="inline-form" style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color);" onsubmit="addSoftwareTask(event, '${prog.id}')">
+                                <input type="text" id="input-task-${prog.id}" class="form-input" placeholder="أضف تطبيق عملي جديد..." required style="flex: 1;">
+                                <button type="submit" class="btn btn-blue" style="padding: 8px 12px;">+ إضافة</button>
+                            </form>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // ================= 4. صفحة دراسة شهادة FMAA =================
+            window.addFmaaSection = function(e) {
+                e.preventDefault();
+                const titleInput = document.getElementById('new-fmaa-title');
+                const weightInput = document.getElementById('new-fmaa-weight');
+                const title = titleInput.value.trim();
+                if (!title) return;
+                state.fmaaSections.push({
+                    id: 'fm_' + Date.now(),
+                    title,
+                    weight: weightInput.value.trim() || 'موضوع مخصص',
+                    studied: false,
+                    totalQ: 0,
+                    correctQ: 0,
+                    subsections: []
+                });
+                titleInput.value = '';
+                weightInput.value = '';
+                saveState();
+                renderStudyPage();
+                showToast('تمت إضافة القسم إلى خطة FMAA 📚');
+            };
+
+            window.addFmaaSubsection = function(e, secId) {
+                e.preventDefault();
+                const input = document.getElementById('fm-sub-input-' + secId);
+                if (!input) return;
+                const title = input.value.trim();
+                if (!title) return;
+                const sec = state.fmaaSections.find(s => s.id === secId);
+                if (!sec) return;
+                if (!Array.isArray(sec.subsections)) sec.subsections = [];
+                sec.subsections.push({
+                    id: 'fmsub_' + Date.now(),
+                    title,
+                    studied: false,
+                    totalQ: 0,
+                    correctQ: 0
+                });
+                input.value = '';
+                saveState();
+                renderStudyPage();
+                renderDashboard();
+                showToast('تمت إضافة القسم الفرعي بنجاح ✅');
+            };
+
+            window.toggleFmaaSubsectionStudied = function(secId, subId) {
+                const sec = state.fmaaSections.find(s => s.id === secId);
+                if (!sec || !Array.isArray(sec.subsections)) return;
+                const sub = sec.subsections.find(x => x.id === subId);
+                if (!sub) return;
+                sub.studied = !sub.studied;
+                const info = getFmaaSectionTotals(sec);
+                sec.studied = info.studied;
+                saveState();
+                renderStudyPage();
+                renderDashboard();
+                if (sub.studied) showToast('تمت مذاكرة القسم الفرعي ✅');
+            };
+
+            window.updateFmaaSubsectionQuestions = function(secId, subId) {
+                const sec = state.fmaaSections.find(s => s.id === secId);
+                if (!sec || !Array.isArray(sec.subsections)) return;
+                const sub = sec.subsections.find(x => x.id === subId);
+                if (!sub) return;
+                const totalEl = document.getElementById(`fm-sub-tot-${secId}-${subId}`);
+                const corrEl = document.getElementById(`fm-sub-cor-${secId}-${subId}`);
+                if (!totalEl || !corrEl) return;
+                const tot = Math.max(0, parseInt(totalEl.value, 10) || 0);
+                const cor = Math.max(0, Math.min(tot, parseInt(corrEl.value, 10) || 0));
+                sub.totalQ = tot;
+                sub.correctQ = cor;
+                saveState();
+                renderStudyPage();
+                renderDashboard();
+                showToast('تم تحديث نسبة نجاح القسم الفرعي 📊');
+            };
+
+            window.deleteFmaaSubsection = function(secId, subId) {
+                const sec = state.fmaaSections.find(s => s.id === secId);
+                if (!sec || !Array.isArray(sec.subsections)) return;
+                sec.subsections = sec.subsections.filter(x => x.id !== subId);
+                const info = getFmaaSectionTotals(sec);
+                sec.studied = info.studied;
+                saveState();
+                renderStudyPage();
+                renderDashboard();
+                showToast('تم حذف القسم الفرعي');
+            };
+
+            window.toggleFmaaStudied = function(secId) {
+                const sec = state.fmaaSections.find(s => s.id === secId);
+                if (!sec) return;
+                const info = getFmaaSectionTotals(sec);
+                if (info.hasSubs) {
+                    const nextVal = !info.studied;
+                    sec.subsections.forEach(sub => { sub.studied = nextVal; });
+                    sec.studied = nextVal;
+                } else {
+                    sec.studied = !sec.studied;
+                }
+                saveState();
+                renderStudyPage();
+                renderDashboard();
+                if (sec.studied) showToast('ممتاز! تم إتمام مذاكرة القسم ✅');
+            };
+
+            window.updateFmaaQuestions = function(secId) {
+                const sec = state.fmaaSections.find(s => s.id === secId);
+                if (!sec) return;
+                const totalEl = document.getElementById('fm-tot-' + secId);
+                const corrEl = document.getElementById('fm-cor-' + secId);
+                const tot = Math.max(0, parseInt(totalEl.value, 10) || 0);
+                const cor = Math.max(0, Math.min(tot, parseInt(corrEl.value, 10) || 0));
+                sec.totalQ = tot;
+                sec.correctQ = cor;
+                saveState();
+                renderStudyPage();
+                renderDashboard();
+                showToast('تم تحديث نتيجة الأسئلة وحساب نسبة النجاح 📊');
+            };
+
+            function getScoreBadgeClass(pct, hasQuestions) {
+                if (!hasQuestions) return 'score-none';
+                if (pct >= 75) return 'score-pass';
+                if (pct >= 50) return 'score-mid';
+                return 'score-low';
+            }
+
+            function renderStudyPage() {
+                const stats = getFmaaStats();
+                const studiedEl = document.getElementById('fmaa-studied-count');
+                const totalEl = document.getElementById('fmaa-total-count');
+                const studyPctEl = document.getElementById('fmaa-study-pct');
+                const avgScoreEl = document.getElementById('fmaa-avg-score');
+                const container = document.getElementById('fmaa-sections-container');
+
+                if (studiedEl) studiedEl.textContent = stats.studiedCount;
+                if (totalEl) totalEl.textContent = stats.total;
+                if (studyPctEl) studyPctEl.textContent = stats.studyPct + '%';
+                if (avgScoreEl) avgScoreEl.textContent = stats.avgScore + '%';
+                if (!container) return;
+
+                container.innerHTML = '';
+
+                state.fmaaSections.forEach(sec => {
+                    const info = getFmaaSectionTotals(sec);
+                    const hasQuestions = info.totalQ > 0;
+                    const scorePct = hasQuestions ? Math.round((info.correctQ / info.totalQ) * 100) : 0;
+                    const badgeClass = getScoreBadgeClass(scorePct, hasQuestions);
+                    const subs = Array.isArray(sec.subsections) ? sec.subsections : [];
+
+                    let subsHtml = '';
+                    if (subs.length > 0) {
+                        subs.forEach(sub => {
+                            const subTot = Math.max(0, Number(sub.totalQ) || 0);
+                            const subCor = Math.max(0, Math.min(subTot, Number(sub.correctQ) || 0));
+                            const subHasQ = subTot > 0;
+                            const subPct = subHasQ ? Math.round((subCor / subTot) * 100) : 0;
+                            const subBadge = getScoreBadgeClass(subPct, subHasQ);
+
+                            subsHtml += `
+                                <div class="fmaa-sub-card">
+                                    <div class="fmaa-sub-top">
+                                        <div style="font-size: 0.9rem; font-weight: 800; color: var(--text-main);">↳ ${sub.title}</div>
+                                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                            <span class="score-pill ${subBadge}" style="padding: 4px 10px; font-size: 0.76rem;">
+                                                ${subHasQ ? `نجاح: ${subPct}% (${subCor}/${subTot})` : 'بلا أسئلة'}
+                                            </span>
+                                            <button type="button" class="btn ${sub.studied ? 'btn-emerald' : 'btn-secondary'}" style="padding: 5px 10px; font-size: 0.76rem;" onclick="toggleFmaaSubsectionStudied('${sec.id}', '${sub.id}')">
+                                                ${sub.studied ? '✅ مذاكَر' : '○ مذاكرة'}
+                                            </button>
+                                            <button type="button" class="btn btn-danger-soft" style="padding: 5px 8px; font-size: 0.74rem;" onclick="deleteFmaaSubsection('${sec.id}', '${sub.id}')">✕</button>
+                                        </div>
+                                    </div>
+                                    <div class="fmaa-controls-grid" style="padding: 10px; gap: 10px;">
+                                        <div>
+                                            <label for="fm-sub-tot-${sec.id}-${sub.id}" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px;">إجمالي الأسئلة</label>
+                                            <input type="number" id="fm-sub-tot-${sec.id}-${sub.id}" class="form-input" min="0" value="${subTot}" style="width: 100%;">
+                                        </div>
+                                        <div>
+                                            <label for="fm-sub-cor-${sec.id}-${sub.id}" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px;">الإجابات الصحيحة</label>
+                                            <input type="number" id="fm-sub-cor-${sec.id}-${sub.id}" class="form-input" min="0" value="${subCor}" style="width: 100%;">
+                                        </div>
+                                        <div style="display: flex; align-items: flex-end;">
+                                            <button type="button" class="btn btn-indigo" style="width: 100%; padding: 8px 10px; font-size: 0.8rem;" onclick="updateFmaaSubsectionQuestions('${sec.id}', '${sub.id}')">حفظ الفرعي</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+
+                    const controlsSectionHtml = info.hasSubs
+                        ? `
+                            <div style="background: var(--indigo-light); border: 1px solid var(--indigo-border); color: #3730a3; padding: 10px 14px; border-radius: var(--radius-md); font-size: 0.82rem; font-weight: 700;">
+                                📊 إجمالي القسم يُحسب تلقائياً من الأقسام الفرعية (${info.studiedSubs}/${info.subsCount} مذاكَر • ${info.correctQ}/${info.totalQ} إجابة صحيحة)
+                            </div>
+                        `
+                        : `
+                            <div class="fmaa-controls-grid">
+                                <div>
+                                    <label for="fm-tot-${sec.id}" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">
+                                        إجمالي الأسئلة المحلولة
+                                    </label>
+                                    <input type="number" id="fm-tot-${sec.id}" class="form-input" min="0" value="${info.totalQ}" style="width: 100%;">
+                                </div>
+                                <div>
+                                    <label for="fm-cor-${sec.id}" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">
+                                        الإجابات الصحيحة
+                                    </label>
+                                    <input type="number" id="fm-cor-${sec.id}" class="form-input" min="0" value="${info.correctQ}" style="width: 100%;">
+                                </div>
+                                <div style="display: flex; align-items: flex-end;">
+                                    <button type="button" class="btn btn-indigo" style="width: 100%;" onclick="updateFmaaQuestions('${sec.id}')">
+                                        حفظ وحساب النسبة
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+
+                    const card = document.createElement('div');
+                    card.className = 'fmaa-card';
+                    card.innerHTML = `
+                        <div class="fmaa-top-row">
+                            <div>
+                                <h3 style="font-size: 1rem; font-weight: 800; color: var(--text-main);">${sec.title}</h3>
+                                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
+                                    الوزن / التصنيف: <strong>${sec.weight || 'مخصص'}</strong>
+                                    ${info.hasSubs ? ` • الأقسام الفرعية: <strong>${info.studiedSubs}/${info.subsCount}</strong>` : ''}
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <span class="score-pill ${badgeClass}">
+                                    ${hasQuestions ? `نجاح الأسئلة: ${scorePct}% (${info.correctQ}/${info.totalQ})` : 'لم تُسجّل أسئلة بعد'}
+                                </span>
+                                <button type="button" class="btn ${info.studied ? 'btn-emerald' : 'btn-secondary'}" onclick="toggleFmaaStudied('${sec.id}')">
+                                    ${info.studied ? '✅ تمت المذاكرة' : '○ تحديد كمذاكَر'}
+                                </button>
+                            </div>
+                        </div>
+
+                        ${controlsSectionHtml}
+
+                        <div class="fmaa-subsections-box">
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+                                <span style="font-size: 0.84rem; font-weight: 800; color: var(--indigo);">📂 الأقسام الفرعية داخل هذا القسم</span>
+                                <form class="inline-form" onsubmit="addFmaaSubsection(event, '${sec.id}')">
+                                    <input type="text" id="fm-sub-input-${sec.id}" class="form-input" placeholder="اسم قسم فرعي (مثال: الفصل 1 - القيود)..." required style="min-width: 210px; padding: 7px 10px; font-size: 0.82rem;">
+                                    <button type="submit" class="btn btn-secondary" style="padding: 7px 12px; font-size: 0.8rem;">+ إضافة قسم فرعي</button>
+                                </form>
+                            </div>
+                            ${subs.length > 0 ? `<div class="fmaa-sub-list">${subsHtml}</div>` : ''}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            // ================= 5. صفحة الأهداف البدنية (+5 عدات أسبوعياً، 5 أيام/أسبوع) =================
+            window.selectFitnessDay = function(dayIdx) {
+                state.selectedDay = dayIdx;
+                saveState();
+                renderFitnessPage();
+            };
+
+            window.toggleExerciseDay = function(exId, dayIdx) {
+                const w = state.currentWeek;
+                const ex = state.fitnessExercises.find(x => x.id === exId);
+                if (!ex) return;
+                if (!ex.days) ex.days = {};
+                if (!ex.days[w]) ex.days[w] = {};
+                if (!ex.progress) ex.progress = {};
+
+                const currentVal = !!ex.days[w][dayIdx];
+                ex.days[w][dayIdx] = !currentVal;
+
+                // مزامنة عداد التوافق مع الأيام المفعّلة (بحد أقصى 5)
+                const activeDaysCount = Object.values(ex.days[w]).filter(Boolean).length;
+                ex.progress[w] = Math.min(5, activeDaysCount);
+
+                saveState();
+                renderFitnessPage();
+                renderDashboard();
+
+                if (!currentVal && activeDaysCount >= 5) {
+                    showToast(`مذهل! أتممت 5 من 5 أيام في "${ex.name}" للأسبوع ${w} 🔥`);
+                } else if (!currentVal) {
+                    showToast(`تم تسجيل تدريب ${DAYS[dayIdx]} في "${ex.name}" 💪`);
+                }
+            };
+
+            window.addFitnessExercise = function(e) {
+                e.preventDefault();
+                const nameInput = document.getElementById('new-ex-name');
+                const baseInput = document.getElementById('new-ex-base');
+                const name = nameInput.value.trim();
+                if (!name) return;
+                const baseReps = Math.max(1, parseInt(baseInput.value, 10) || 10);
+                state.fitnessExercises.push({
+                    id: 'ex_' + Date.now(),
+                    name,
+                    baseReps,
+                    sessionsTarget: 5,
+                    progress: {},
+                    days: {}
+                });
+                nameInput.value = '';
+                saveState();
+                renderFitnessPage();
+                showToast(`تمت إضافة "${name}" بهدف 5 أيام وزيادة +5 أسبوعياً 💪`);
+            };
+
+            window.toggleExerciseSession = function(exId, stepIdx) {
+                const w = state.currentWeek;
+                const ex = state.fitnessExercises.find(x => x.id === exId);
+                if (!ex) return;
+                if (!ex.progress) ex.progress = {};
+                if (!ex.days) ex.days = {};
+                if (!ex.days[w]) ex.days[w] = {};
+
+                const cur = Math.min(5, ex.progress[w] || 0);
+                const nextCount = (cur === stepIdx) ? stepIdx - 1 : stepIdx;
+                ex.progress[w] = nextCount;
+
+                // عكس العدد على أيام الأسبوع (0..4) للحفاظ على تناسق 5/5 أيام
+                const updatedDays = {};
+                for (let d = 0; d < nextCount; d++) updatedDays[d] = true;
+                ex.days[w] = updatedDays;
+
+                saveState();
+                renderFitnessPage();
+                renderDashboard();
+                if (nextCount === 5) {
+                    showToast(`وحش! أتممت 5/5 أيام في "${ex.name}" للأسبوع ${w} 🔥`);
+                }
+            };
+
+            window.deleteFitnessExercise = function(exId) {
+                state.fitnessExercises = state.fitnessExercises.filter(x => x.id !== exId);
+                saveState();
+                renderFitnessPage();
+            };
+
+            function renderFitnessPage() {
+                const w = state.currentWeek;
+                const d = state.selectedDay || 0;
+                const fitStats = getFitnessWeeklyStats(w);
+
+                document.getElementById('fit-days-done').textContent = fitStats.trainedDaysCount;
+                const remainingDays = Math.max(0, 5 - fitStats.trainedDaysCount);
+                document.getElementById('fit-days-status').textContent = remainingDays === 0
+                    ? 'رائع! اكتمل هدف 5 من 5 أيام لهذا الأسبوع 🎉'
+                    : `تبقّى ${remainingDays} ${remainingDays === 1 ? 'يوم' : 'أيام'} لبلوغ هدف 5/5`;
+                document.getElementById('fit-week-pct').textContent = fitStats.percent + '%';
+                document.getElementById('fit-week-bar').style.width = fitStats.percent + '%';
+
+                // شريط الأيام السبعة
+                const daysBar = document.getElementById('fit-days-bar');
+                daysBar.innerHTML = '';
+                DAYS.forEach((dayName, idx) => {
+                    const hasAnyExercise = state.fitnessExercises.some(ex => ex.days && ex.days[w] && ex.days[w][idx]);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'fit-day-btn' + (idx === d ? ' active' : '') + (hasAnyExercise ? ' trained' : '');
+                    btn.onclick = () => selectFitnessDay(idx);
+                    btn.innerHTML = `<span>${dayName}</span><span style="font-size: 0.7rem;">${hasAnyExercise ? '✓ مدرّب' : '—'}</span>`;
+                    daysBar.appendChild(btn);
+                });
+
+                const grid = document.getElementById('fitness-exercises-grid');
+                grid.innerHTML = '';
+
+                state.fitnessExercises.forEach(ex => {
+                    const targetReps = getTargetRepsForWeek(ex.baseReps, w);
+                    const nextWeekReps = getTargetRepsForWeek(ex.baseReps, Math.min(12, w + 1));
+                    const sessionsTarget = 5;
+                    const dayDone = !!(ex.days && ex.days[w] && ex.days[w][d]);
+                    const daysCount = ex.days && ex.days[w] ? Object.values(ex.days[w]).filter(Boolean).length : 0;
+                    const done = Math.min(sessionsTarget, daysCount > 0 ? daysCount : ((ex.progress && ex.progress[w]) || 0));
+
+                    let bubblesHtml = '';
+                    for (let i = 1; i <= sessionsTarget; i++) {
+                        const isDone = i <= done;
+                        bubblesHtml += `
+                            <button type="button" class="ex-bubble ${isDone ? 'done' : ''}" onclick="toggleExerciseSession('${ex.id}', ${i})" title="يوم ${i} من 5">
+                                ${isDone ? '✓' : i}
+                            </button>
+                        `;
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'exercise-card';
+                    card.innerHTML = `
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <h3 style="font-size: 1rem; font-weight: 800;">🏋️ ${ex.name}</h3>
+                                <button type="button" class="btn btn-danger-soft" style="padding: 3px 7px; font-size: 0.72rem;" onclick="deleteFitnessExercise('${ex.id}')">✕</button>
+                            </div>
+
+                            <div class="reps-badge-big">
+                                <div style="font-size: 0.75rem; font-weight: 700;">المطلوب في الأسبوع (${w}) • هدف 5/5 أيام</div>
+                                <div style="font-size: 1.55rem; font-weight: 800;">${targetReps} عدة</div>
+                                <div style="font-size: 0.72rem; opacity: 0.85;">الأسبوع القادم: ${nextWeekReps} عدة (+5)</div>
+                            </div>
+
+                            <button type="button" class="fit-day-check-btn ${dayDone ? 'done' : ''}" style="margin-top: 10px;" onclick="toggleExerciseDay('${ex.id}', ${d})">
+                                <span>${dayDone ? '✅' : '○'}</span>
+                                <span>${dayDone ? `مكتمل يوم ${DAYS[d]}` : `تأكيد تدريب يوم ${DAYS[d]}`}</span>
+                            </button>
+                        </div>
+
+                        <div>
+                            <div style="text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">
+                                أيام التدريب هذا الأسبوع (${done} / 5 أيام):
+                            </div>
+                            <div class="session-bubbles">${bubblesHtml}</div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // ================= 6. صفحة الأهداف الاجتماعية =================
+            window.addSocialItem = function(e) {
+                e.preventDefault();
+                const titleInput = document.getElementById('new-social-title');
+                const targetSelect = document.getElementById('new-social-target');
+                const title = titleInput.value.trim();
+                if (!title) return;
+                state.socialItems.push({
+                    id: 'soc_' + Date.now(),
+                    title,
+                    target: parseInt(targetSelect.value, 10) || 2,
+                    progress: {}
+                });
+                titleInput.value = '';
+                saveState();
+                renderSocialPage();
+                showToast('تمت إضافة هدف التواصل الاجتماعي 🤝');
+            };
+
+            window.toggleSocialBubble = function(itemId, stepIdx) {
+                const w = state.currentWeek;
+                const item = state.socialItems.find(x => x.id === itemId);
+                if (!item) return;
+                if (!item.progress) item.progress = {};
+                const cur = item.progress[w] || 0;
+                item.progress[w] = (cur === stepIdx) ? stepIdx - 1 : stepIdx;
+                saveState();
+                renderSocialPage();
+            };
+
+            window.deleteSocialItem = function(itemId) {
+                state.socialItems = state.socialItems.filter(x => x.id !== itemId);
+                saveState();
+                renderSocialPage();
+            };
+
+            function renderSocialPage() {
+                const w = state.currentWeek;
+                const grid = document.getElementById('social-items-grid');
+                grid.innerHTML = '';
+
+                state.socialItems.forEach(item => {
+                    const target = Number(item.target) || 1;
+                    const done = Math.min(target, (item.progress && item.progress[w]) || 0);
+                    const pct = Math.round((done / target) * 100);
+
+                    let bubblesHtml = '';
+                    for (let i = 1; i <= target; i++) {
+                        const active = i <= done;
+                        bubblesHtml += `
+                            <button type="button" class="ex-bubble" style="${active ? 'background: var(--rose); border-color: var(--rose); color: #fff;' : ''}" onclick="toggleSocialBubble('${item.id}', ${i})">
+                                ${active ? '✓' : i}
+                            </button>
+                        `;
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'card-box';
+                    card.style.display = 'flex';
+                    card.style.flexDirection = 'column';
+                    card.style.gap = '12px';
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="font-size: 0.98rem; font-weight: 800;">🤝 ${item.title}</h3>
+                            <button type="button" class="btn btn-danger-soft" style="padding: 3px 7px; font-size: 0.72rem;" onclick="deleteSocialItem('${item.id}')">✕</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; gap: 6px;">${bubblesHtml}</div>
+                            <span style="font-weight: 800; color: var(--rose);">${done} / ${target} (${pct}%)</span>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // ================= أدوات عامة (النسخ، إعادة الضبط، التحديث الشامل) =================
+            window.openModal = function(id) {
+                document.getElementById(id).classList.add('open');
+            };
+
+            window.closeModal = function(id) {
+                document.getElementById(id).classList.remove('open');
+            };
+
+            window.confirmFactoryReset = function() {
+                state = getDefaultState();
+                saveState();
+                closeModal('modal-reset');
+                navigateTo('dashboard');
+                showToast('تمت استعادة الإعدادات الافتراضية بنجاح 🔄');
+            };
+
+            window.copyFullSummary = function() {
+                const w = state.currentWeek;
+                const pStats = getWeeklyPrayerStats(w);
+                const qStats = getQuranStats();
+                const cStats = getCareerStats();
+                const fStats = getFmaaStats();
+                const fitStats = getFitnessWeeklyStats(w);
+
+                let text = `📊 تقرير متابعة الأهداف (الأسبوع ${w} من 12)\n`;
+                text += `• الصلاة: متوسط الأسبوع ${pStats.avg}/10 (${pStats.percent}%)\n`;
+                text += `• القرآن الكريم: ${qStats.read} من ${qStats.total} صفحة (${qStats.percent}%) | المعدل: ${qStats.dailyRate} ص/يوم\n`;
+                text += `• التطبيق العملي (Odoo والبرمجيات): ${cStats.doneTasks} من ${cStats.totalTasks} تطبيق (${cStats.percent}%)\n`;
+                text += `• شهادة FMAA: مذاكرة ${fStats.studiedCount}/${fStats.total} أقسام | متوسط نجاح الأسئلة: ${fStats.avgScore}%\n`;
+                text += `• الرياضة (هدف ${getTargetRepsForWeek(10, w)} عدة • ${fitStats.trainedDaysCount}/5 أيام): إنجاز ${fitStats.percent}%\n`;
+
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('تم نسخ تقريرك الشامل إلى الحافظة 📋');
+                } catch (e) {
+                    showToast('تعذر النسخ التلقائي');
+                }
+                document.body.removeChild(ta);
+            };
+
+            function initWeekDropdown() {
+                const sel = document.getElementById('global-week-select');
+                sel.innerHTML = '';
+                for (let i = 1; i <= 12; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = i;
+                    opt.textContent = `الأسبوع ${i} (هدف رياضي: ${getTargetRepsForWeek(10, i)} عدة)`;
+                    if (i === state.currentWeek) opt.selected = true;
+                    sel.appendChild(opt);
+                }
+            }
+
+            function renderAll() {
+                document.getElementById('global-week-select').value = state.currentWeek;
+                document.querySelectorAll('.lbl-active-week').forEach(el => {
+                    el.textContent = state.currentWeek;
+                });
+
+                renderDashboard();
+                renderPrayersPage();
+                renderQuranPage();
+                renderCareerPage();
+                renderStudyPage();
+                renderFitnessPage();
+                renderSocialPage();
+            }
+
+            // التشغيل الأولي
+            initWeekDropdown();
+            navigateTo(state.activePage || 'dashboard');
+        })();
+    </script>
+</body>
+</html>
